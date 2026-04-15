@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delhi Metro Path Finder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <!-- Logo -->
+    <img src="{{ url_for('static', filename='images/logo.png') }}" class="logo">
+
+    <h1>🚇 Delhi Metro Path Finder</h1>
+    <p class="subtitle">Find the shortest route using Dijkstra’s Algorithm</p>
+
+    <!-- Metro Line Legend -->
+    <div class="metro-lines">
+        <span class="metro-line red"></span>
+        <span class="metro-line yellow"></span>
+        <span class="metro-line blue"></span>
+        <span class="metro-line green"></span>
+        <span class="metro-line violet"></span>
+        <span class="metro-line pink"></span>
+    </div>
+
+    <!-- Error message -->
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <!-- Form -->
+    <form method="POST">
+        <label>🚉 Source Station</label>
+        <select name="source" required>
+            <option value="" disabled selected>Select source station</option>
+            {% for s in stations %}
+                <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+        </select>
+
+        <label>🏁 Destination Station</label>
+        <select name="destination" required>
+            <option value="" disabled selected>Select destination station</option>
+            {% for s in stations %}
+                <option value="{{ s }}">{{ s }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">🔍 Find Shortest Path</button>
+    </form>
+
+    <footer>
+        <p>Powered by Graph Theory & Flask 🚀</p>
+    </footer>
+</div>
+
+</body>
+</html>
